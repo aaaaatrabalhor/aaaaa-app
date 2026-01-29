@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Tevis Optimizer</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- Link para manifest e ícones -->
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" sizes="192x192" href="icons/icon-192.png">
+  <link rel="icon" sizes="512x512" href="icons/icon-512.png">
+
+  <style>
+    body {
+      background:#121212;
+      color:white;
+      font-family:Arial;
+      padding:20px;
+    }
+    button {
+      width:100%;
+      padding:15px;
+      margin:10px 0;
+      background:#1f1f1f;
+      color:white;
+      border:none;
+      border-radius:8px;
+      font-size:16px;
+    }
+  </style>
+</head>
+<body>
+
+<h2>Tevis Optimizer</h2>
+
+<button>Limpar RAM</button>
+<button>Limpar Cache</button>
+<button>Otimização Total</button>
+
+<script>
+  // Registro do Service Worker
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('service-worker.js')
+        .then(reg => console.log('Service Worker registrado', reg))
+        .catch(err => console.error('Falha ao registrar Service Worker', err));
+    });
+  }
+</script>
+
+</body>
+</html>
